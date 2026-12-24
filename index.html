@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FMS sync test</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FMS test">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5dad7, #3a423e); --soft: light-dark(#56615c, #a3aea9); --go: #1f7a5c; }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.45 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 560px;
+         padding: calc(20px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
+         background: light-dark(#fff, #161a18); color: light-dark(#17201c, #e8eeeb); }
+  h1 { font-size: 26px; margin: 0; } h2 { font-size: 19px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; } .soft { color: var(--soft); font-size: 15px; }
+  section { margin-top: 30px; }
+  button, a.button { display: block; width: 100%; min-height: 48px; padding: 12px; margin-top: 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; font-weight: 600;
+    text-align: center; text-decoration: none; }
+  .main { background: var(--go) !important; border-color: var(--go) !important; color: #fff !important; }
+  [aria-disabled=true], button:disabled { opacity: .45; pointer-events: none; }
+  input, select, textarea { width: 100%; min-height: 48px; padding: 10px; font: inherit; border-radius: 10px;
+    border: 1px solid var(--line); background: transparent; color: inherit; margin: 4px 0 10px; }
+  video { width: 100%; border-radius: 10px; background: #000; }
+  dl { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; margin: 0; }
+  dt, dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); } dd { text-align: right; font-weight: 600; }
+  [role=status]:empty { display: none; } [role=status] { margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>FMS sync test</h1>
+<p class="soft">Use made-up purchases only.</p>
+
+<section>
+  <h2>1. Scan the code on the Mac</h2>
+  <video id="video" playsinline muted hidden></video>
+  <button id="scan" class="main">Scan code</button>
+  <details style="margin-top:12px"><summary>Camera not working? Paste the code instead</summary>
+    <textarea id="paste" rows="3" aria-label="Code as text"></textarea>
+    <button id="usepaste">Use pasted code</button>
+  </details>
+  <p id="scanmsg" role="status"></p>
+</section>
+
+<section>
+  <h2>2. Add a made-up purchase</h2>
+  <form id="add">
+    <label for="cat">Category</label>
+    <select id="cat"></select>
+    <label for="amount">Amount</label>
+    <input id="amount" inputmode="decimal" placeholder="12.34" autocomplete="off">
+    <button class="main" id="save">Save</button>
+  </form>
+  <p id="addmsg" role="status"></p>
+</section>
+
+<section>
+  <h2>3. Send to the Mac</h2>
+  <p id="waiting"></p>
+  <a class="button main" id="send0">Send, method A (number address)</a>
+  <a class="button" id="send1">Send, method B (name address)</a>
+  <button id="direct">Send, method C (direct)</button>
+  <button id="share">Send, method D (AirDrop a file)</button>
+  <p id="sendmsg" role="status"></p>
+</section>
+
+<section>
+  <h2>Results</h2>
+  <dl id="results"></dl>
+  <p class="soft" style="margin-top:12px">Send Claude a screenshot of this list.</p>
+</section>
+
+<script src="vendor/jsQR.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

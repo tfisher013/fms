@@ -1,0 +1,10 @@
+{
+  "name": "FMS sync test",
+  "short_name": "FMS test",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f7a5c",
+  "icons": [{ "src": "icon.png", "sizes": "180x180", "type": "image/png" }]
+}
